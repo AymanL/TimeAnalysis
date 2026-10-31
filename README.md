@@ -62,6 +62,23 @@ python3 -m venv .venv
 .venv/bin/python -m ipykernel install --user --name timeanalysis-venv --display-name "TimeAnalysis (.venv)"
 ```
 
+## What filled Divertissement (RescueTime)
+
+`rescuetime.py` lists the websites and apps behind each Divertissement stretch
+of a DayTrace week, from RescueTime on the Macs. Put a key from
+rescuetime.com/anapi/manage in `data/rescuetime.local.json` as
+`{"api_key": "..."}`, then:
+
+```bash
+python3 rescuetime.py pull     # save new days into data/rescuetime/
+python3 rescuetime.py sites    # latest week of data/daytrace-dashboard.html
+python3 rescuetime.py sites --week 2026-10-26 --activity Work
+```
+
+The free plan keeps only three months, so run `pull` at least that often (with
+the weekly comparison is enough). All Macs on the account are added together.
+"off the Macs" is the phone, the TV, or a Mac left idle for more than 5 minutes.
+
 ## Phone app (time capture and tasks)
 
 `app/` is an installable web page for logging time with one tap and keeping
