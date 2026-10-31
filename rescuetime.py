@@ -23,6 +23,7 @@ import datetime as dt
 import json
 import re
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
@@ -68,7 +69,10 @@ def pull(args):
     saved = [dt.date.fromisoformat(p.stem) for p in out.glob("????-??-??.json")]
     dates = days_to_pull(saved, dt.date.today())
     for date in dates:
-        day = fetch_day(key, date)
+        try:
+            day = fetch_day(key, date)
+        except (urllib.error.URLError, OSError, ValueError, KeyError) as err:
+            fail(f"cannot fetch {date} from RescueTime: {err}")
         (out / f"{date}.json").write_text(json.dumps(day, ensure_ascii=False), encoding="utf-8")
         print(f"{date}: {len(day['rows'])} rows")
     if not dates:
